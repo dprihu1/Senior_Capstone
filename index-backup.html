@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Anniversary</title>
+    
+    <!-- Social Media Thumbnail -->
+    <meta property="og:title" content="Happy Anniversary">
+    <meta property="og:description" content="A celebration of our journey together">
+    <meta property="og:image" content="background.jpg">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Happy Anniversary">
+    <meta name="twitter:description" content="A celebration of our journey together">
+    <meta name="twitter:image" content="background.jpg">
+    <link rel="icon" type="image/jpeg" href="background.jpg">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            padding: clamp(10px, 3vw, 40px);
+        }
+
+        .container {
+            max-width: min(900px, 95vw);
+            width: 100%;
+            text-align: center;
+        }
+
+        .video-pip {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            width: clamp(150px, 25vw, 280px);
+            z-index: 100;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            background: #000;
+        }
+
+        .video-pip video {
+            width: 100%;
+            display: block;
+        }
+
+        .video-pip .unmute-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(233, 69, 96, 0.9);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 10;
+            transition: opacity 0.3s;
+        }
+
+        .video-pip .unmute-btn.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .photo-frame {
+            border-radius: clamp(8px, 2vw, 16px);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(233, 69, 96, 0.3);
+            max-width: 600px;
+            margin: 0 auto 20px auto;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            margin-bottom: clamp(5px, 1.5vw, 15px);
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+            color: #a0a0a0;
+            margin-bottom: clamp(15px, 4vw, 40px);
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: clamp(14px, 2vw, 24px);
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.3;
+            will-change: transform, opacity;
+            transform: translateZ(0);
+        }
+
+        /* Reduce animations for users who prefer reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .heart {
+                animation: none;
+                display: none;
+            }
+        }
+
+        /* Hide hearts completely on mobile for performance */
+        @media (max-width: 768px) {
+            .hearts {
+                display: none;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        footer {
+            margin-top: clamp(20px, 4vw, 40px);
+            color: #666;
+            font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+        }
+
+        .rsvp-button {
+            display: inline-block;
+            margin-top: clamp(15px, 3vw, 30px);
+            padding: clamp(12px, 2vw, 18px) clamp(24px, 5vw, 50px);
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 30px rgba(233, 69, 96, 0.4);
+        }
+
+        .rsvp-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(233, 69, 96, 0.6);
+        }
+
+        /* Touch devices - remove hover effect that can stick */
+        @media (hover: none) {
+            .rsvp-button:hover {
+                transform: none;
+            }
+            .rsvp-button:active {
+                transform: scale(0.98);
+            }
+        }
+
+        /* Small phones */
+        @media (max-width: 360px) {
+            body {
+                padding: 8px;
+            }
+            .video-pip {
+                width: 120px;
+            }
+        }
+
+        /* Landscape orientation on mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            body {
+                justify-content: flex-start;
+                padding-top: 10px;
+            }
+            h1 {
+                font-size: 1.3rem;
+                margin-bottom: 5px;
+            }
+            .subtitle {
+                font-size: 0.9rem;
+                margin-bottom: 10px;
+            }
+            .video-pip {
+                width: 120px;
+                top: 10px;
+                left: 10px;
+            }
+            .photo-frame {
+                max-width: 300px;
+            }
+            .rsvp-button {
+                margin-top: 10px;
+                padding: 10px 25px;
+                font-size: 0.9rem;
+            }
+            footer {
+                margin-top: 10px;
+            }
+        }
+
+        /* Large screens / 4K */
+        @media (min-width: 1600px) {
+            html {
+                font-size: 18px;
+            }
+            .container {
+                max-width: 1100px;
+            }
+        }
+
+        @media (min-width: 2500px) {
+            html {
+                font-size: 22px;
+            }
+            .container {
+                max-width: 1400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <!-- Pinned video in top-left corner -->
+    <div class="video-pip">
+        <video id="mainVideo" controls autoplay loop muted playsinline preload="metadata">
+            <!-- Mobile-optimized version loaded via JS -->
+        </video>
+        <button class="unmute-btn" id="unmuteBtn">🔊 Unmute</button>
+    </div>
+    
+    <div class="container">
+        <h1>Happy Anniversary</h1>
+        <p class="subtitle">A celebration of our journey together</p>
+        
+        <div class="photo-frame">
+            <img id="mainPhoto" alt="Our Photo" loading="lazy">
+        </div>
+        
+        <!-- REPLACE # WITH YOUR GOOGLE FORM OR RSVP LINK -->
+        <a href="#" 
+           target="_blank" 
+           class="rsvp-button">
+            RSVP Now 💌
+        </a>
+    </div>
+
+    <footer>
+        Made with ❤️
+    </footer>
+
+    <script>
+        // Detect mobile/low-power devices
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        
+        // Load appropriate assets based on device
+        const video = document.getElementById('mainVideo');
+        const photo = document.getElementById('mainPhoto');
+        
+        if (isMobile) {
+            // Mobile: use compressed versions (559KB video, 80KB image)
+            video.src = 'anniversary-mobile.mp4';
+            photo.src = 'background-mobile.jpg';
+        } else {
+            // Desktop: use full quality
+            video.src = 'anniversary.mp4';
+            photo.src = 'background.jpg';
+        }
+        
+        // Unmute button functionality
+        const unmuteBtn = document.getElementById('unmuteBtn');
+        
+        unmuteBtn.addEventListener('click', function() {
+            video.muted = false;
+            unmuteBtn.classList.add('hidden');
+        });
+        
+        // Hide unmute button if user unmutes via controls
+        video.addEventListener('volumechange', function() {
+            if (!video.muted) {
+                unmuteBtn.classList.add('hidden');
+            }
+        });
+
+        // Hearts animation - DISABLED on mobile for performance
+        if (!isMobile && !prefersReducedMotion) {
+            const heartsContainer = document.getElementById('hearts');
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💝'];
+            let heartCount = 0;
+            const maxHearts = 12;
+            
+            function createHeart() {
+                if (heartCount >= maxHearts) return;
+                
+                const heart = document.createElement('span');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heartsContainer.appendChild(heart);
+                heartCount++;
+                
+                setTimeout(() => {
+                    heart.remove();
+                    heartCount--;
+                }, 8000);
+            }
+
+            for (let i = 0; i < 8; i++) {
+                setTimeout(createHeart, i * 500);
+            }
+            setInterval(createHeart, 1000);
+        }
+    </script>
+</body>
+</html>

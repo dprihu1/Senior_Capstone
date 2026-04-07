@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Anniversary</title>
+    
+    <!-- Social Media Thumbnail - UPDATE THESE WITH YOUR SERVER URL -->
+    <meta property="og:title" content="Happy Anniversary">
+    <meta property="og:description" content="A celebration of our journey together">
+    <meta property="og:image" content="YOUR_SERVER_URL/Untitled.jpeg">
+    <meta property="og:url" content="YOUR_SERVER_URL">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Happy Anniversary">
+    <meta name="twitter:description" content="A celebration of our journey together">
+    <meta name="twitter:image" content="YOUR_SERVER_URL/Untitled.jpeg">
+    <link rel="icon" type="image/jpeg" href="Untitled.jpeg">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            padding: 20px;
+        }
+
+        /* ========== DESKTOP VERSION ========== */
+        .desktop-view {
+            display: block;
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .desktop-view h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .desktop-view .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            margin-bottom: 30px;
+        }
+
+        .main-content {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .left-panel {
+            flex: 1;
+            max-width: 380px;
+        }
+
+        .right-panel {
+            flex: 1;
+            max-width: 450px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(233, 69, 96, 0.3);
+            background: #000;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            display: block;
+        }
+
+        .unmute-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(233, 69, 96, 0.9);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 10;
+            transition: opacity 0.3s;
+        }
+
+        .unmute-btn.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .rsvp-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 16px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(233, 69, 96, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .rsvp-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .photo-frame {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(233, 69, 96, 0.3);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* ========== MOBILE VERSION ========== */
+        .mobile-view {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .mobile-view video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .mobile-view .rsvp-overlay {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 100;
+        }
+
+        .mobile-view .rsvp-button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            margin: 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .mobile-view .unmute-btn {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(233, 69, 96, 0.9);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .mobile-view .unmute-btn.hidden {
+            display: none;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+                background: #000;
+            }
+            .desktop-view {
+                display: none;
+            }
+            .mobile-view {
+                display: block;
+            }
+            footer {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- DESKTOP VERSION -->
+    <div class="desktop-view">
+        <h1>Happy Anniversary</h1>
+        <p class="subtitle">A celebration of our journey together</p>
+        
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="video-wrapper">
+                    <video id="desktopVideo" controls autoplay loop muted playsinline preload="metadata">
+                        <source src="854030-hd_1920_1080_25fps.mp4" type="video/mp4">
+                    </video>
+                    <button class="unmute-btn" id="desktopUnmute">🔊 Tap to Unmute</button>
+                </div>
+                <a href="https://barackobama.com/" 
+                   target="_blank" 
+                   class="rsvp-button">
+                    RSVP Now 💌
+                </a>
+            </div>
+            
+            <div class="right-panel">
+                <div class="photo-frame">
+                    <img src="Untitled.jpeg" alt="Our Photo">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Made with ❤️</footer>
+
+    <!-- MOBILE VERSION -->
+    <div class="mobile-view">
+        <video id="mobileVideo" controls autoplay loop muted playsinline preload="metadata">
+            <source src="854030-hd_1920_1080_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="rsvp-overlay">
+            <a href="https://barackobama.com/" 
+               target="_blank" 
+               class="rsvp-button">
+                RSVP 💌
+            </a>
+        </div>
+        <button class="unmute-btn" id="mobileUnmute">🔊 Tap to Unmute</button>
+    </div>
+
+    <script>
+        // Desktop unmute
+        const desktopVideo = document.getElementById('desktopVideo');
+        const desktopUnmute = document.getElementById('desktopUnmute');
+        
+        if (desktopUnmute) {
+            desktopUnmute.addEventListener('click', function() {
+                desktopVideo.muted = false;
+                desktopUnmute.classList.add('hidden');
+            });
+            desktopVideo.addEventListener('volumechange', function() {
+                if (!desktopVideo.muted) desktopUnmute.classList.add('hidden');
+            });
+        }
+
+        // Mobile unmute
+        const mobileVideo = document.getElementById('mobileVideo');
+        const mobileUnmute = document.getElementById('mobileUnmute');
+        
+        if (mobileUnmute) {
+            mobileUnmute.addEventListener('click', function() {
+                mobileVideo.muted = false;
+                mobileUnmute.classList.add('hidden');
+            });
+            mobileVideo.addEventListener('volumechange', function() {
+                if (!mobileVideo.muted) mobileUnmute.classList.add('hidden');
+            });
+        }
+    </script>
+</body>
+</html>
